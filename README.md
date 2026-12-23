@@ -1,4 +1,6 @@
+
 # 🦋 WildlifeVision AI
+
 ### Klasifikasi Gambar Hewan Menggunakan Deep Learning dengan Custom CNN dan MobileNetV2
 
 ![Python](https://img.shields.io/badge/Python-3.12.10-blue?logo=python&logoColor=white)
@@ -71,6 +73,7 @@ WildlifeVision AI juga dilengkapi dengan aplikasi web interaktif yang dibangun m
 - MobileNetV2 memperoleh akurasi pengujian sebesar 97,69%.
 - Memiliki aplikasi klasifikasi gambar interaktif berbasis Streamlit.
 - Menggunakan tampilan responsif yang dapat menyesuaikan ukuran layar desktop, tablet, dan ponsel.
+- Menggunakan tema warna Forest & Natural Cream untuk memberikan tampilan aplikasi yang konsisten dan nyaman dilihat.
 
 > WildlifeVision AI merupakan aplikasi prototipe klasifikasi gambar yang hanya mendukung lima kategori hewan sesuai dengan kelas yang digunakan selama proses pelatihan model.
 
@@ -143,21 +146,21 @@ Kedua model menggunakan pembagian dataset dan urutan kelas yang sama agar hasil 
 
 ```text
 Dataset Animals-10
-        ↓
+       ↓
 Memilih Lima Kategori Hewan
-        ↓
+       ↓
 Mengambil 1.037 Gambar per Kelas
-        ↓
+       ↓
 Membagi Dataset
-        ↓
+       ↓
 Training / Validation / Testing
-        ↓
+       ↓
 Mengubah Ukuran Gambar menjadi 160 × 160
-        ↓
+       ↓
 Mengubah Gambar ke Format RGB
-        ↓
+       ↓
 Image Augmentation
-        ↓
+       ↓
 Pelatihan dan Evaluasi Model
 ```
 
@@ -208,35 +211,35 @@ Model ini mempelajari pola dan karakteristik visual secara langsung berdasarkan 
 
 ```text
 Input (160 × 160 × 3)
-        ↓
+       ↓
 Image Augmentation
-        ↓
+       ↓
 Rescaling (1 / 255)
-        ↓
+       ↓
 Conv2D (32 filters, ReLU)
-        ↓
+       ↓
 MaxPooling2D
-        ↓
+       ↓
 Conv2D (64 filters, ReLU)
-        ↓
+       ↓
 MaxPooling2D
-        ↓
+       ↓
 Conv2D (128 filters, ReLU)
-        ↓
+       ↓
 MaxPooling2D
-        ↓
+       ↓
 Conv2D (256 filters, ReLU)
-        ↓
+       ↓
 GlobalAveragePooling2D
-        ↓
+       ↓
 Dropout (0.4)
-        ↓
+       ↓
 Dense (128, ReLU)
-        ↓
+       ↓
 Dropout (0.3)
-        ↓
+       ↓
 Dense (5, Softmax)
-        ↓
+       ↓
 Hasil Prediksi Kelas Hewan
 ```
 
@@ -282,19 +285,19 @@ Pada proyek ini, MobileNetV2 digunakan sebagai feature extractor untuk mengambil
 
 ```text
 Input (160 × 160 × 3)
-        ↓
+       ↓
 Image Augmentation
-        ↓
+       ↓
 MobileNetV2 Preprocessing
-        ↓
+       ↓
 MobileNetV2 (ImageNet Pretrained)
-        ↓
+       ↓
 GlobalAveragePooling2D
-        ↓
+       ↓
 Dropout (0.3)
-        ↓
+       ↓
 Dense (5, Softmax)
-        ↓
+       ↓
 Hasil Prediksi Kelas Hewan
 ```
 
@@ -540,6 +543,24 @@ Aplikasi menyediakan informasi mengenai lima kategori yang didukung:
 - Dog
 - Elephant
 - Horse
+
+### 🎨 Desain Antarmuka dan Tema Warna
+
+Aplikasi menggunakan custom CSS dengan tema **Forest & Natural Cream** yang menggabungkan warna hijau alami dan warna krem.
+
+Palet warna yang digunakan:
+
+| Elemen | Warna | Kode |
+|---|---|---|
+| Background Utama | Natural Cream | `#F7F5EC` |
+| Background Sidebar | Soft Green | `#E8F0E5` |
+| Primary / Forest Green | Forest Green | `#244F3D` |
+| Secondary / Olive Green | Olive Green | `#66806D` |
+| Border | Soft Green Border | `#D6E3D1` |
+| Primary Button Hover | Forest Green Hover | `#386B50` |
+| Primary Button Text | White | `#FFFFFF` |
+
+Tema warna tersebut diterapkan untuk menciptakan tampilan yang konsisten, dengan tombol utama berwarna hijau dan teks putih agar mudah dibaca.
 
 ### 📱 Tampilan Responsif
 
@@ -858,7 +879,7 @@ Proyek ini menggunakan dataset Animals-10 yang tersedia melalui Hugging Face.
 
 Dataset dan sumber daya pihak ketiga tetap mengikuti ketentuan lisensi masing-masing. Periksa halaman dataset asli sebelum membagikan ulang gambar yang berasal dari dataset tersebut.
 
-Lisensi kode sumber proyek perlu ditentukan pada repository sebelum dipublikasikan.
+Lisensi kode sumber proyek belum ditentukan. Ketentuan lisensi dapat ditambahkan pada repository apabila proyek akan didistribusikan secara lebih luas.
 
 ---
 
@@ -905,7 +926,7 @@ Lisensi kode sumber proyek perlu ditentukan pada repository sebelum dipublikasik
 
 ### 🦋 WildlifeVision AI
 
-**Mengenali Klasifikasi Hewan dengan Teknologi Deep Learning**
+**Mengenali Jenis Hewan dengan Teknologi Deep Learning**
 
 Dibuat untuk Ujian Akhir Praktikum Pembelajaran Mesin — Universitas Muhammadiyah Malang.
 
