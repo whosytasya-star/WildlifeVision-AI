@@ -569,10 +569,10 @@ Tampilan aplikasi telah diuji pada ukuran layar ponsel, tablet, dan desktop.
 
 ### Langkah 1: Clone Repository
 
-Ganti alamat repository di bawah ini menggunakan URL GitHub yang sebenarnya setelah proyek dipublikasikan.
+Gunakan URL repository GitHub berikut untuk mengunduh proyek:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/whosytasya-star/WildlifeVision-AI.git
 cd WildlifeVision-AI
 ```
 
@@ -694,13 +694,13 @@ Jalankan contoh tersebut dari direktori utama proyek dengan menggunakan gambar h
 
 ### 🚀 Coba WildlifeVision AI Secara Online
 
-**Demo Publik:** Akan ditambahkan setelah proses deployment berhasil dilakukan.
+**Demo Publik:** [WildlifeVision AI - Live Demo](https://wildlifevision-ai-hfqsd2hhfwhs6vbrjlde7k.streamlit.app/)
 
-**GitHub Repository:** Akan ditambahkan setelah repository dipublikasikan.
+**GitHub Repository:** [WildlifeVision AI - GitHub Repository](https://github.com/whosytasya-star/WildlifeVision-AI)
 
-Aplikasi dikembangkan menggunakan Streamlit dan direncanakan untuk dipublikasikan melalui Streamlit Community Cloud.
+Aplikasi dikembangkan menggunakan Streamlit dan telah berhasil di-deploy melalui Streamlit Community Cloud sehingga dapat diakses secara publik melalui browser.
 
-Setelah proses deployment selesai, bagian ini akan dilengkapi dengan tautan aplikasi yang dapat diakses secara publik.
+Pengguna dapat membuka tautan demo untuk mencoba fitur klasifikasi gambar hewan secara langsung tanpa perlu melakukan instalasi aplikasi di perangkat masing-masing.
 
 ---
 
@@ -876,9 +876,9 @@ Lisensi kode sumber proyek perlu ditentukan pada repository sebelum dipublikasik
 
 ### Tautan Proyek
 
-- **GitHub Repository:** Akan ditambahkan setelah repository dibuat.
+- **GitHub Repository:** [WildlifeVision AI - GitHub Repository](https://github.com/whosytasya-star/WildlifeVision-AI)
 - **Dataset:** [Animals-10 – Hugging Face](https://huggingface.co/datasets/Rapidata/Animals-10)
-- **Live Demo:** Akan ditambahkan setelah deployment berhasil.
+- **Live Demo:** [WildlifeVision AI - Live Demo](https://wildlifevision-ai-hfqsd2hhfwhs6vbrjlde7k.streamlit.app/)
 
 ---
 
