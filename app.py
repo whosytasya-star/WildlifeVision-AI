@@ -47,7 +47,20 @@ st.markdown(
     """
     <style>
 
+    /* BACKGROUND UTAMA */
+    .stApp {
+        background-color: #F7F5EC;
+        color: #294438;
+    }
+
+    /* SIDEBAR */
+    [data-testid="stSidebar"] {
+        background-color: #E8F0E5;
+    }
+
+    /* JUDUL */
     .main-title {
+        color: #244F3D;
         font-size: 38px;
         font-weight: 800;
         text-align: center;
@@ -56,31 +69,36 @@ st.markdown(
 
     .subtitle {
         text-align: center;
-        color: #8b95a5;
+        color: #66806D;
         font-size: 16px;
         margin-bottom: 24px;
     }
 
     .section-title {
+        color: #244F3D;
         font-size: 23px;
         font-weight: 700;
         margin-top: 10px;
         margin-bottom: 15px;
     }
 
+    /* LABEL HASIL */
     .result-label {
-        color: #8b95a5;
+        color: #66806D;
         font-size: 13px;
         font-weight: 600;
     }
 
     .result-value {
+        color: #286447;
         font-size: 34px;
         font-weight: 800;
         margin: 8px 0;
     }
 
+    /* LIMA KELAS HEWAN */
     .class-name {
+        color: #244F3D;
         font-size: 17px;
         font-weight: 700;
         text-align: center;
@@ -88,15 +106,94 @@ st.markdown(
 
     .class-description {
         font-size: 12px;
-        color: #8b95a5;
+        color: #829184;
         text-align: center;
     }
 
+    /* FOOTER */
     .footer {
         text-align: center;
-        color: #8b95a5;
+        color: #829184;
         font-size: 13px;
         padding: 20px 0;
+    }
+
+    /* WARNA TEKS UMUM */
+    .stApp,
+    .stApp p,
+    .stApp label {
+        color: #294438;
+    }
+
+    /* WARNA JUDUL STREAMLIT */
+    h1, h2, h3, h4 {
+        color: #244F3D;
+    }
+
+    /* KARTU METRIK */
+    [data-testid="stMetric"] {
+        background-color: #E8F0E5;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #66806D;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #244F3D;
+    }
+
+    /* TOMBOL UTAMA */
+    .stButton > button[kind="primary"] {
+        background-color: #244F3D !important;
+        color: #FFFFFF !important;
+        border-color: #244F3D !important;
+    }
+
+    /* MEMASTIKAN TEKS TOMBOL UTAMA TETAP PUTIH */
+    .stButton > button[kind="primary"] p,
+    .stButton > button[kind="primary"] span,
+    .stButton > button[kind="primary"] div {
+        color: #FFFFFF !important;
+    }
+
+    /* WARNA TOMBOL SAAT DISOROT */
+    .stButton > button[kind="primary"]:hover {
+        background-color: #386B50 !important;
+        color: #FFFFFF !important;
+        border-color: #386B50 !important;
+    }
+
+    .stButton > button[kind="primary"]:hover p,
+    .stButton > button[kind="primary"]:hover span,
+    .stButton > button[kind="primary"]:hover div {
+        color: #FFFFFF !important;
+    }
+
+    /* TOMBOL BIASA */
+    .stButton > button:not([kind="primary"]) {
+        color: #244F3D;
+        border-color: #A8BCA5;
+    }
+
+    /* AREA UPLOAD */
+    [data-testid="stFileUploader"] {
+        background-color: #F0F4EB;
+    }
+
+    /* KOTAK INFORMASI */
+    [data-testid="stAlert"] {
+        color: #294438;
+    }
+
+    /* GARIS PEMISAH */
+    hr {
+        border-color: #D6E3D1;
+    }
+
+    /* PROGRESS BAR */
+    [data-testid="stProgress"] > div > div > div {
+        background-color: #43865C;
     }
 
     @media (max-width: 640px) {
@@ -411,9 +508,6 @@ with right_col:
                 # ----------------------------------
 
                 st.success("Analisis gambar berhasil!")
-
-                # Kartu hasil menggunakan container Streamlit
-                # agar HTML tidak tampil sebagai teks
 
                 with st.container(border=True):
 
