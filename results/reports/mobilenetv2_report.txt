@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+   Butterfly       0.97      1.00      0.99       156
+         Cat       0.99      0.97      0.98       156
+         Dog       0.97      0.96      0.96       156
+    Elephant       0.98      0.98      0.98       156
+       Horse       0.97      0.97      0.97       156
+
+    accuracy                           0.98       780
+   macro avg       0.98      0.98      0.98       780
+weighted avg       0.98      0.98      0.98       780

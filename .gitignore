@@ -1,0 +1,37 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Dataset (tidak diunggah ke GitHub)
+data/
+
+# Model Checkpoints (tidak diperlukan untuk menjalankan aplikasi)
+*.weights.h5
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary Files
+*.log
+*.tmp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment Variables
+.env

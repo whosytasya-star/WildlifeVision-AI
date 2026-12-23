@@ -1,0 +1,45 @@
+{
+    "Butterfly": {
+        "precision": 0.3850415512465374,
+        "recall": 0.8910256410256411,
+        "f1-score": 0.5377176015473888,
+        "support": 156.0
+    },
+    "Cat": {
+        "precision": 0.40993788819875776,
+        "recall": 0.4230769230769231,
+        "f1-score": 0.416403785488959,
+        "support": 156.0
+    },
+    "Dog": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 156.0
+    },
+    "Elephant": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 156.0
+    },
+    "Horse": {
+        "precision": 0.2,
+        "recall": 0.3076923076923077,
+        "f1-score": 0.24242424242424243,
+        "support": 156.0
+    },
+    "accuracy": 0.3243589743589744,
+    "macro avg": {
+        "precision": 0.19899588788905903,
+        "recall": 0.3243589743589744,
+        "f1-score": 0.23930912589211806,
+        "support": 780.0
+    },
+    "weighted avg": {
+        "precision": 0.19899588788905906,
+        "recall": 0.3243589743589744,
+        "f1-score": 0.23930912589211803,
+        "support": 780.0
+    }
+}

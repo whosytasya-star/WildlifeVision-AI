@@ -1,0 +1,11 @@
+{
+    "Custom CNN": {
+        "test_accuracy": 32.43589743589744,
+        "test_loss": 1.5207064151763916
+    },
+    "MobileNetV2": {
+        "test_accuracy": 97.6923076923077,
+        "test_loss": 0.08284801244735718
+    },
+    "best_model_based_on_test_accuracy": "MobileNetV2"
+}
