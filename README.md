@@ -745,7 +745,7 @@ Jalankan contoh tersebut dari direktori utama proyek dengan menggunakan gambar h
 
 ### 🚀 Coba WildlifeVision AI Secara Online
 
-**Demo Publik:** [WildlifeVision AI - Live Demo](https://wildlifevision-ai-hfqsd2hhfwhs6vbrjlde7k.streamlit.app/)
+Demo Publik: [WildlifeVision AI - Live Demo](https://wildlifevision-ai-6pqypz7ubrlca2cwm5dqkc.streamlit.app) 
 
 **GitHub Repository:** [WildlifeVision AI - GitHub Repository](https://github.com/whosytasya-star/WildlifeVision-AI)
 
@@ -932,8 +932,7 @@ Lisensi kode sumber proyek belum ditentukan. Ketentuan lisensi dapat ditambahkan
 
 - **GitHub Repository:** [WildlifeVision AI - GitHub Repository](https://github.com/whosytasya-star/WildlifeVision-AI)
 - **Dataset:** [Animals-10 – Hugging Face](https://huggingface.co/datasets/Rapidata/Animals-10)
-- **Live Demo:** [WildlifeVision AI - Live Demo](https://wildlifevision-ai-hfqsd2hhfwhs6vbrjlde7k.streamlit.app/)
-
+- **Live Demo:** [WildlifeVision AI - Live Demo](https://wildlifevision-ai-6pqypz7ubrlca2cwm5dqkc.streamlit.app) 
 ---
 
 ## 📊 Statistik Proyek
