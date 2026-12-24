@@ -19,12 +19,17 @@ MODEL_PATH = (
     BASE_DIR / "models" / "mobilenetv2" / "mobilenetv2_model.keras"
 )
 
+CNN_MODEL_PATH = (
+    BASE_DIR / "models" / "custom_cnn" / "custom_cnn_model.keras"
+)
+
 CLASS_PATH = (
     BASE_DIR / "results" / "reports" / "class_names.json"
 )
 
 IMAGE_SIZE = (160, 160)
 TEST_ACCURACY = 97.69
+CNN_TEST_ACCURACY = 32.44
 
 
 # ==================================================
@@ -219,7 +224,7 @@ st.markdown(
 
 
 # ==================================================
-# 4. MEMUAT MODEL
+# 4. MEMUAT MODEL MOBILENETV2
 # ==================================================
 
 @st.cache_resource
@@ -236,7 +241,21 @@ def load_model():
 
 
 # ==================================================
-# 5. MEMUAT NAMA KELAS
+# 5. MEMUAT MODEL CUSTOM CNN
+# ==================================================
+
+@st.cache_resource
+def load_cnn_model():
+
+    return tf.keras.models.load_model(
+        CNN_MODEL_PATH,
+        compile=False,
+        safe_mode=False
+    )
+
+
+# ==================================================
+# 6. MEMUAT NAMA KELAS
 # ==================================================
 
 @st.cache_data
@@ -247,12 +266,18 @@ def load_classes():
 
 
 # ==================================================
-# 6. VALIDASI FILE
+# 7. VALIDASI FILE
 # ==================================================
 
 if not MODEL_PATH.exists():
 
-    st.error(f"File model tidak ditemukan: {MODEL_PATH}")
+    st.error(f"File model MobileNetV2 tidak ditemukan: {MODEL_PATH}")
+    st.stop()
+
+
+if not CNN_MODEL_PATH.exists():
+
+    st.error(f"File model Custom CNN tidak ditemukan: {CNN_MODEL_PATH}")
     st.stop()
 
 
@@ -265,6 +290,7 @@ if not CLASS_PATH.exists():
 try:
 
     model = load_model()
+    cnn_model = load_cnn_model()
     class_names = load_classes()
 
 except Exception as error:
@@ -276,7 +302,13 @@ except Exception as error:
 
 if len(class_names) != model.output_shape[-1]:
 
-    st.error("Jumlah kelas tidak sesuai dengan output model.")
+    st.error("Jumlah kelas tidak sesuai dengan output MobileNetV2.")
+    st.stop()
+
+
+if len(class_names) != cnn_model.output_shape[-1]:
+
+    st.error("Jumlah kelas tidak sesuai dengan output Custom CNN.")
     st.stop()
 
 
@@ -287,7 +319,7 @@ if len(class_names) != 5:
 
 
 # ==================================================
-# 7. SIDEBAR
+# 8. SIDEBAR
 # ==================================================
 
 with st.sidebar:
@@ -309,10 +341,15 @@ with st.sidebar:
 
     st.subheader("Informasi Model")
 
-    st.write("**Model:** MobileNetV2")
+    st.write("**Model 1:** MobileNetV2")
+    st.write(f"**Test Accuracy:** {TEST_ACCURACY:.2f}%")
+
+    st.write("**Model 2:** Custom CNN")
+    st.write(f"**Test Accuracy:** {CNN_TEST_ACCURACY:.2f}%")
+
     st.write("**Input:** 160 × 160 piksel")
     st.write("**Jumlah kelas:** 5")
-    st.write(f"**Test Accuracy:** {TEST_ACCURACY:.2f}%")
+
 
     st.divider()
 
@@ -327,7 +364,7 @@ with st.sidebar:
 
 
 # ==================================================
-# 8. HEADER UTAMA
+# 9. HEADER UTAMA
 # ==================================================
 
 st.markdown(
@@ -346,13 +383,13 @@ st.markdown(
 
 st.info(
     "Selamat datang di WildlifeVision AI! "
-    "Unggah gambar hewan untuk mengetahui kelas "
-    "yang diprediksi oleh model MobileNetV2."
+    "Unggah gambar hewan untuk mengetahui hasil prediksi "
+    "dari dua model Deep Learning, yaitu MobileNetV2 dan Custom CNN."
 )
 
 
 # ==================================================
-# 9. INFORMASI RINGKAS
+# 10. INFORMASI RINGKAS
 # ==================================================
 
 col1, col2, col3 = st.columns(3)
@@ -365,14 +402,14 @@ with col1:
 
 with col2:
     st.metric(
-        label="Jumlah Kelas",
-        value="5"
+        label="Jumlah Model",
+        value="2 Model"
     )
 
 with col3:
     st.metric(
-        label="Test Accuracy",
-        value=f"{TEST_ACCURACY:.2f}%"
+        label="Jumlah Kelas",
+        value="5"
     )
 
 
@@ -380,7 +417,7 @@ st.divider()
 
 
 # ==================================================
-# 10. AREA KLASIFIKASI
+# 11. AREA KLASIFIKASI
 # ==================================================
 
 st.markdown(
@@ -395,7 +432,7 @@ left_col, right_col = st.columns(
 
 
 # ==================================================
-# 11. UPLOAD GAMBAR
+# 12. UPLOAD GAMBAR
 # ==================================================
 
 with left_col:
@@ -433,7 +470,7 @@ with left_col:
 
 
 # ==================================================
-# 12. PROSES PREDIKSI
+# 13. PROSES PREDIKSI DUA MODEL
 # ==================================================
 
 with right_col:
@@ -460,7 +497,7 @@ with right_col:
             try:
 
                 with st.spinner(
-                    "Model sedang menganalisis gambar..."
+                    "Kedua model sedang menganalisis gambar..."
                 ):
 
                     # Mengubah ukuran gambar
@@ -478,8 +515,10 @@ with right_col:
                         axis=0
                     )
 
-                    # Prediksi menggunakan model
-                    # Preprocessing sudah terdapat di dalam model
+                    # ==================================
+                    # PREDIKSI MOBILENETV2
+                    # ==================================
+
                     predictions = model.predict(
                         image_array,
                         verbose=0
@@ -487,12 +526,32 @@ with right_col:
 
                     probabilities = predictions[0]
 
-                    if len(probabilities) != len(class_names):
+                    # ==================================
+                    # PREDIKSI CUSTOM CNN
+                    # ==================================
+
+                    cnn_predictions = cnn_model.predict(
+                        image_array,
+                        verbose=0
+                    )
+
+                    cnn_probabilities = cnn_predictions[0]
+
+                    # Memastikan output kedua model sesuai
+                    if (
+                        len(probabilities) != len(class_names)
+                        or len(cnn_probabilities) != len(class_names)
+                    ):
+
                         raise ValueError(
-                            "Output model tidak sesuai jumlah kelas."
+                            "Output salah satu model tidak sesuai "
+                            "dengan jumlah kelas."
                         )
 
-                    # Menentukan kelas prediksi
+                    # ==================================
+                    # HASIL MOBILENETV2
+                    # ==================================
+
                     predicted_index = int(
                         np.argmax(probabilities)
                     )
@@ -503,15 +562,37 @@ with right_col:
                         probabilities[predicted_index] * 100
                     )
 
-                # ----------------------------------
-                # HASIL PREDIKSI
-                # ----------------------------------
+                    # ==================================
+                    # HASIL CUSTOM CNN
+                    # ==================================
 
-                st.success("Analisis gambar berhasil!")
+                    cnn_predicted_index = int(
+                        np.argmax(cnn_probabilities)
+                    )
+
+                    cnn_predicted_class = class_names[
+                        cnn_predicted_index
+                    ]
+
+                    cnn_confidence = float(
+                        cnn_probabilities[cnn_predicted_index] * 100
+                    )
+
+                # ==================================
+                # TAMPILAN HASIL MOBILENETV2
+                # ==================================
+
+                st.divider()
+
+                st.markdown(
+                    "### 🧠 Hasil Klasifikasi MobileNetV2"
+                )
+
+                st.success("Prediksi MobileNetV2 berhasil!")
 
                 with st.container(border=True):
 
-                    st.caption("🐾 HEWAN TERDETEKSI")
+                    st.caption("🐾 HEWAN TERDETEKSI — MOBILENETV2")
 
                     st.markdown(
                         f'<div class="result-value">{predicted_class}</div>',
@@ -519,11 +600,11 @@ with right_col:
                     )
 
                     st.caption(
-                        "Hasil klasifikasi menggunakan MobileNetV2"
+                        "Model utama berdasarkan hasil evaluasi testing."
                     )
 
                 st.metric(
-                    label="Confidence",
+                    label="Confidence MobileNetV2",
                     value=f"{confidence:.2f}%"
                 )
 
@@ -532,12 +613,12 @@ with right_col:
                     "bukan jaminan bahwa prediksi selalu benar."
                 )
 
-                # ----------------------------------
-                # PROBABILITAS SETIAP KELAS
-                # ----------------------------------
+                # ==================================
+                # PROBABILITAS MOBILENETV2
+                # ==================================
 
                 st.markdown(
-                    "### 📊 Probabilitas Setiap Kelas"
+                    "### 📊 Probabilitas Setiap Kelas — MobileNetV2"
                 )
 
                 for index, class_name in enumerate(class_names):
@@ -557,6 +638,122 @@ with right_col:
                         )
                     )
 
+                # ==================================
+                # TAMPILAN HASIL CUSTOM CNN
+                # ==================================
+
+                st.divider()
+
+                st.markdown(
+                    "### 🧠 Hasil Klasifikasi Custom CNN"
+                )
+
+                st.success("Prediksi Custom CNN berhasil!")
+
+                with st.container(border=True):
+
+                    st.caption("🐾 HEWAN TERDETEKSI — CUSTOM CNN")
+
+                    st.markdown(
+                        f'<div class="result-value">{cnn_predicted_class}</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    st.caption(
+                        "Hasil klasifikasi menggunakan Custom CNN."
+                    )
+
+                st.metric(
+                    label="Confidence Custom CNN",
+                    value=f"{cnn_confidence:.2f}%"
+                )
+
+                st.caption(
+                    "Confidence merupakan skor keluaran model, "
+                    "bukan jaminan bahwa prediksi selalu benar."
+                )
+
+                # ==================================
+                # PROBABILITAS CUSTOM CNN
+                # ==================================
+
+                st.markdown(
+                    "### 📊 Probabilitas Setiap Kelas — Custom CNN"
+                )
+
+                for index, class_name in enumerate(class_names):
+
+                    probability = float(
+                        cnn_probabilities[index] * 100
+                    )
+
+                    st.write(
+                        f"**{class_name} — {probability:.2f}%**"
+                    )
+
+                    st.progress(
+                        min(
+                            max(probability / 100, 0.0),
+                            1.0
+                        )
+                    )
+
+                # ==================================
+                # PERBANDINGAN HASIL PREDIKSI
+                # ==================================
+
+                st.divider()
+
+                st.markdown(
+                    "### 📋 Perbandingan Hasil Kedua Model"
+                )
+
+                comparison_col1, comparison_col2 = st.columns(2)
+
+                with comparison_col1:
+
+                    st.markdown("**MobileNetV2**")
+
+                    st.write(
+                        f"Prediksi: **{predicted_class}**"
+                    )
+
+                    st.write(
+                        f"Confidence: **{confidence:.2f}%**"
+                    )
+
+                    st.write(
+                        f"Test Accuracy: **{TEST_ACCURACY:.2f}%**"
+                    )
+
+                with comparison_col2:
+
+                    st.markdown("**Custom CNN**")
+
+                    st.write(
+                        f"Prediksi: **{cnn_predicted_class}**"
+                    )
+
+                    st.write(
+                        f"Confidence: **{cnn_confidence:.2f}%**"
+                    )
+
+                    st.write(
+                        f"Test Accuracy: **{CNN_TEST_ACCURACY:.2f}%**"
+                    )
+
+                if predicted_class == cnn_predicted_class:
+
+                    st.success(
+                        "Kedua model menghasilkan kelas prediksi yang sama."
+                    )
+
+                else:
+
+                    st.warning(
+                        "Kedua model menghasilkan kelas prediksi yang berbeda."
+                    )
+
             except Exception as error:
 
                 st.error("Terjadi kesalahan saat prediksi.")
@@ -564,7 +761,7 @@ with right_col:
 
 
 # ==================================================
-# 13. LIMA KELAS HEWAN
+# 14. LIMA KELAS HEWAN
 # ==================================================
 
 st.divider()
@@ -598,7 +795,7 @@ for index, animal in enumerate(class_names):
 
 
 # ==================================================
-# 14. PETUNJUK PENGGUNAAN
+# 15. PETUNJUK PENGGUNAAN
 # ==================================================
 
 st.divider()
@@ -613,15 +810,16 @@ with st.expander("📖 Cara Menggunakan Aplikasi"):
         2. Pilih gambar hewan dengan format JPG, JPEG, atau PNG.
         3. Pastikan gambar berhasil ditampilkan.
         4. Klik tombol **Mulai Prediksi**.
-        5. Tunggu model memproses gambar.
-        6. Periksa kelas prediksi dan nilai confidence.
-        7. Amati probabilitas dari seluruh kelas.
+        5. Tunggu kedua model memproses gambar.
+        6. Periksa hasil prediksi MobileNetV2 dan Custom CNN.
+        7. Bandingkan nilai confidence dari kedua model.
+        8. Amati probabilitas dari seluruh kelas pada masing-masing model.
         """
     )
 
 
 # ==================================================
-# 15. BATASAN PREDIKSI
+# 16. BATASAN PREDIKSI
 # ==================================================
 
 with st.expander("⚠️ Batasan Penggunaan Model"):
@@ -646,7 +844,7 @@ with st.expander("⚠️ Batasan Penggunaan Model"):
 
 
 # ==================================================
-# 16. INFORMASI PROJECT
+# 17. INFORMASI PROJECT
 # ==================================================
 
 with st.expander("ℹ️ Tentang WildlifeVision AI"):
@@ -665,14 +863,19 @@ with st.expander("ℹ️ Tentang WildlifeVision AI"):
         """
     )
 
-    st.write("**Model utama:** MobileNetV2")
+    st.write("**Model 1:** MobileNetV2")
+    st.write(f"**Test Accuracy MobileNetV2:** {TEST_ACCURACY:.2f}%")
+
+    st.write("**Model 2:** Custom CNN")
+    st.write(f"**Test Accuracy Custom CNN:** {CNN_TEST_ACCURACY:.2f}%")
+
     st.write("**Ukuran input:** 160 × 160 piksel")
     st.write("**Jumlah kelas:** 5")
-    st.write(f"**Test Accuracy:** {TEST_ACCURACY:.2f}%")
+
 
 
 # ==================================================
-# 17. FOOTER
+# 18. FOOTER
 # ==================================================
 
 st.divider()
