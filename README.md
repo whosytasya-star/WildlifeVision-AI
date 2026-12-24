@@ -52,7 +52,7 @@
 
 Proyek ini menggunakan dua arsitektur Deep Learning, yaitu Custom Convolutional Neural Network (CNN) dan MobileNetV2. Kedua model tersebut dilatih dan diuji untuk mengetahui perbedaan performanya dalam mengklasifikasikan gambar hewan.
 
-WildlifeVision AI juga dilengkapi dengan aplikasi web interaktif yang dibangun menggunakan Streamlit. Pengguna dapat mengunggah gambar hewan, kemudian sistem akan memproses gambar dan menampilkan hasil prediksi berupa kategori hewan beserta nilai confidence.
+WildlifeVision AI juga dilengkapi dengan aplikasi web interaktif yang dibangun menggunakan Streamlit. Pengguna dapat mengunggah satu gambar hewan, kemudian sistem akan memproses gambar menggunakan kedua model secara bersamaan. Aplikasi menampilkan hasil prediksi, nilai confidence, dan probabilitas setiap kelas dari masing-masing model sehingga pengguna dapat membandingkan hasil klasifikasinya.
 
 ### 🎓 Informasi Proyek
 
@@ -71,7 +71,11 @@ WildlifeVision AI juga dilengkapi dengan aplikasi web interaktif yang dibangun m
 - Mengimplementasikan dua model Deep Learning, yaitu Custom CNN dan MobileNetV2.
 - Melakukan evaluasi menggunakan Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix.
 - MobileNetV2 memperoleh akurasi pengujian sebesar 97,69%.
+- Custom CNN memperoleh akurasi pengujian sebesar 32,44% sebagai model pembanding.
 - Memiliki aplikasi klasifikasi gambar interaktif berbasis Streamlit.
+- Menguji satu gambar menggunakan kedua model secara bersamaan.
+- Menampilkan hasil prediksi, confidence, dan probabilitas lima kelas dari setiap model.
+- Menyediakan perbandingan hasil prediksi Custom CNN dan MobileNetV2.
 - Menggunakan tampilan responsif yang dapat menyesuaikan ukuran layar desktop, tablet, dan ponsel.
 - Menggunakan tema warna Forest & Natural Cream untuk memberikan tampilan aplikasi yang konsisten dan nyaman dilihat.
 
@@ -273,7 +277,6 @@ Hasil Prediksi Kelas Hewan
 
 Custom CNN digunakan sebagai model pembanding dasar untuk mengetahui performa arsitektur yang dilatih dari awal.
 
----
 
 ### 2️⃣ MobileNetV2 (Transfer Learning)
 
@@ -479,7 +482,7 @@ Aplikasi ini hanya dirancang untuk memprediksi kategori Butterfly, Cat, Dog, Ele
 
 Apabila pengguna mengunggah gambar di luar kategori tersebut, model tetap dapat memberikan salah satu dari lima prediksi karena saat ini belum terdapat kategori khusus untuk gambar yang tidak dikenali.
 
-Nilai confidence merupakan probabilitas prediksi dari model dan bukan jaminan bahwa hasil klasifikasi selalu benar.
+Nilai confidence merupakan skor keluaran model dan bukan jaminan bahwa hasil klasifikasi selalu benar.
 
 ---
 
@@ -510,29 +513,50 @@ Custom CNN tetap digunakan sebagai model pembanding untuk mengetahui perbedaan p
 
 ## 🎨 Fitur Aplikasi
 
-WildlifeVision AI menyediakan aplikasi Streamlit interaktif untuk melakukan klasifikasi gambar hewan.
+WildlifeVision AI menyediakan aplikasi Streamlit interaktif untuk melakukan klasifikasi gambar hewan menggunakan dua model Deep Learning.
 
 ### 🏠 Dashboard Utama
 
 - Menampilkan pengenalan WildlifeVision AI.
 - Menampilkan informasi lima kategori hewan.
-- Menampilkan informasi model yang digunakan.
-- Menampilkan akurasi hasil evaluasi model.
+- Menampilkan informasi kedua model yang digunakan.
+- Menampilkan informasi akurasi hasil evaluasi model.
 
 ### 📸 Klasifikasi Gambar AI
 
 - Mengunggah gambar dengan format JPG, JPEG, atau PNG.
 - Mengubah gambar yang diunggah ke format RGB.
 - Mengubah ukuran gambar menjadi 160 × 160 piksel.
-- Memprediksi satu dari lima kategori hewan.
-- Menampilkan hasil prediksi kategori hewan.
-- Menampilkan nilai confidence hasil prediksi.
+- Memproses satu gambar menggunakan MobileNetV2 dan Custom CNN.
+- Menampilkan hasil prediksi kategori hewan dari masing-masing model.
+- Menampilkan nilai confidence hasil prediksi dari kedua model.
 
-### 📊 Probabilitas Prediksi
+### 🧠 Prediksi Menggunakan Dua Model
 
-- Menampilkan probabilitas prediksi untuk kelima kelas.
-- Menggunakan progress bar untuk memperlihatkan distribusi probabilitas.
-- Membantu pengguna memahami hasil prediksi model.
+Aplikasi menjalankan dua model pada gambar yang sama:
+
+**1. MobileNetV2**
+
+- Menggunakan model MobileNetV2 yang telah dilatih.
+- Menampilkan kelas hewan hasil prediksi.
+- Menampilkan nilai confidence.
+- Menampilkan probabilitas dari lima kelas.
+
+**2. Custom CNN**
+
+- Menggunakan model Custom CNN yang telah dilatih.
+- Menampilkan kelas hewan hasil prediksi.
+- Menampilkan nilai confidence.
+- Menampilkan probabilitas dari lima kelas.
+
+### 📊 Perbandingan Hasil Prediksi
+
+- Menampilkan hasil prediksi MobileNetV2 dan Custom CNN.
+- Menampilkan confidence dari masing-masing model.
+- Menampilkan test accuracy kedua model sebagai informasi evaluasi dataset.
+- Menunjukkan apakah kedua model menghasilkan kelas prediksi yang sama atau berbeda.
+
+Kedua model dapat menghasilkan prediksi yang berbeda karena memiliki arsitektur dan kemampuan pembelajaran fitur yang berbeda. Hasil prediksi tetap ditampilkan sesuai keluaran masing-masing model tanpa mengubah hasil klasifikasi.
 
 ### 🐾 Kategori Hewan
 
@@ -572,7 +596,7 @@ Tampilan aplikasi telah diuji pada ukuran layar ponsel, tablet, dan desktop.
 
 - Latar belakang dan tujuan proyek.
 - Informasi dataset.
-- Informasi model.
+- Informasi kedua model.
 - Batasan klasifikasi.
 - Petunjuk penggunaan aplikasi.
 
@@ -620,7 +644,7 @@ python -m pip install -r requirements.txt
 
 ### Langkah 5: Memastikan File Model Tersedia
 
-Pastikan file model utama dan model pembanding tersedia pada folder berikut:
+Pastikan file kedua model tersedia pada folder berikut:
 
 ```text
 models/
@@ -631,7 +655,7 @@ models/
     └── mobilenetv2_model.keras
 ```
 
-File model tersebut diperlukan untuk menjalankan aplikasi dan menyimpan hasil pelatihan kedua arsitektur.
+File model tersebut diperlukan untuk menjalankan aplikasi dan memuat hasil pelatihan kedua arsitektur.
 
 Dataset gambar tidak disertakan dalam repository. Dataset dapat diperoleh melalui sumber yang dicantumkan pada bagian Dataset. Dataset diperlukan apabila ingin menjalankan ulang proses training dan evaluasi.
 
@@ -656,10 +680,16 @@ http://localhost:8501
 1. Buka aplikasi WildlifeVision AI melalui browser.
 2. Cari bagian upload gambar.
 3. Unggah gambar dengan format JPG, JPEG, atau PNG.
-4. Tunggu hingga model selesai memproses gambar.
-5. Lihat hasil prediksi kategori hewan.
-6. Perhatikan nilai confidence yang ditampilkan.
-7. Lihat probabilitas prediksi untuk kelima kategori hewan.
+4. Pastikan gambar berhasil ditampilkan pada aplikasi.
+5. Klik tombol **Mulai Prediksi**.
+6. Tunggu hingga kedua model selesai memproses gambar.
+7. Lihat hasil prediksi MobileNetV2.
+8. Lihat hasil prediksi Custom CNN.
+9. Perhatikan nilai confidence dari masing-masing model.
+10. Amati probabilitas prediksi untuk kelima kategori pada setiap model.
+11. Bandingkan hasil klasifikasi kedua model.
+
+**Catatan:** Hasil prediksi Custom CNN dan MobileNetV2 dapat berbeda. Perbedaan tersebut merupakan keluaran dari masing-masing model berdasarkan proses pembelajaran dan performa model.
 
 ### Contoh Prediksi Menggunakan Python
 
@@ -723,6 +753,8 @@ Aplikasi dikembangkan menggunakan Streamlit dan telah berhasil di-deploy melalui
 
 Pengguna dapat membuka tautan demo untuk mencoba fitur klasifikasi gambar hewan secara langsung tanpa perlu melakukan instalasi aplikasi di perangkat masing-masing.
 
+Aplikasi menampilkan hasil prediksi dari dua model Deep Learning, yaitu Custom CNN dan MobileNetV2, sehingga pengguna dapat membandingkan hasil klasifikasi pada gambar yang sama.
+
 ---
 
 ## 📁 Struktur Proyek
@@ -777,6 +809,7 @@ WildlifeVision-AI/
 - Folder `.venv/` tidak diunggah karena merupakan lingkungan Python lokal.
 - File `best_model.weights.h5` tidak diunggah karena model `.keras` sudah disediakan untuk kebutuhan pemuatan model.
 - Folder `assets/` dan `outputs/` saat ini belum memiliki file sehingga tidak ditampilkan dalam struktur repository.
+- Folder backup eksperimen lokal tidak termasuk dalam struktur repository utama.
 
 ---
 
